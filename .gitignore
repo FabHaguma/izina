@@ -1,0 +1,15 @@
+*.xlsx
+*.xls
+*.xlsm
+~$*
+__pycache__/
+node_modules/
+/data/izina.*
+/data/izina-gboard-sample.zip
+/data/review.csv
+/data/additions.txt
+/data/imports.json
+/data/.import.lock
+/data/*.tmp
+.env
+.env.*

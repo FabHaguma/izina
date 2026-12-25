@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbfaf5">
+  <title>Izina · Kinyarwanda name dictionary</title>
+  <link rel="icon" href="/assets/izina.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/imports.css">
+  <script src="/assets/app.js" type="module"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 4 9 20"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 21V3L3 7M17 3v18l4-4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="/"><img src="/assets/izina.svg" width="41" height="41" alt="">Izina</a>
+      <nav aria-label="Main">
+        <button id="browse" aria-pressed="true" aria-label="Dictionary"><svg><use href="#i-book"/></svg><span>Dictionary</span></button>
+        <button id="saved" aria-pressed="false" aria-label="Saved names"><svg><use href="#i-save"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+        <button data-dialog="api" aria-label="Developer API"><svg><use href="#i-code"/></svg><span>API</span></button>
+      </nav>
+      <div class="file-tools">
+        <button id="openImport" class="secondary" aria-label="Import names" hidden><svg><use href="#i-upload"/></svg>Import</button>
+        <button data-dialog="downloads" class="primary" aria-label="Download"><svg><use href="#i-download"/></svg><span>Download</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <img class="hills" src="/assets/hills.png" width="1881" height="836" alt="">
+      <div class="intro">
+        <h1 id="title">Kinyarwanda <em>names</em></h1>
+        <p>Explore <strong id="size"></strong> names and find the right spelling.</p>
+        <div class="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="query" type="text" aria-label="Search for a name" placeholder="Start typing a name…" autocomplete="off" autocapitalize="words" spellcheck="false" autocorrect="off" maxlength="64" enterkeyhint="search">
+          <kbd>/</kbd>
+          <button id="clear" aria-label="Clear search" hidden><svg><use href="#i-close"/></svg></button>
+        </div>
+        <div id="examples">Try <button>Uwi</button><button>Ndayi</button><button>Mugihsa</button></div>
+      </div>
+    </section>
+    <div class="letters" role="group" aria-label="Browse by initial"></div>
+    <section class="results" aria-labelledby="heading">
+      <div class="toolbar">
+        <div class="summary" role="status"><h2 id="heading">All names</h2><span id="total"></span></div>
+        <label class="sort">
+          <svg><use href="#i-sort"/></svg>
+          <select id="sort" aria-label="Sort names">
+            <option value="frequency">Most frequent</option>
+            <option value="az">A to Z</option>
+          </select>
+          <svg><use href="#i-down"/></svg>
+        </label>
+      </div>
+      <p id="note" hidden></p>
+      <div id="list">Loading the dictionary…</div>
+      <button class="secondary" id="more" hidden>Show more names <svg><use href="#i-down"/></svg></button>
+    </section>
+  </main>
+  <footer class="wrap">Izina <span>·</span> Kinyarwanda name dictionary <button data-dialog="about">About the data</button></footer>
+  <dialog id="details" aria-labelledby="name">
+    <p class="eyebrow">Dictionary entry</p>
+    <h2 id="name"></h2>
+    <dl>
+      <div><dt>Observed count</dt><dd id="observed"></dd></div>
+      <div><dt>Reported count</dt><dd id="reported"></dd></div>
+    </dl>
+    <p>Izina ranks names by observed count. New imports increase both counts equally.</p>
+    <div class="actions">
+      <button id="copy" class="primary"><svg><use href="#i-copy"/></svg>Copy name</button>
+      <button class="secondary" id="saveOne"><svg><use href="#i-save"/></svg><span>Save</span></button>
+    </div>
+    <p id="copyStatus" role="status"></p>
+  </dialog>
+  <dialog id="downloads" aria-labelledby="downloadsTitle">
+    <h2 id="downloadsTitle">Download Izina</h2>
+    <p>Use the dictionary offline. Files contain individual spellings without full name pairs.</p>
+    <div class="links">
+      <a href="/data/izina.sqlite" download>SQLite database <small>.sqlite</small></a>
+      <a href="/data/izina.json" download>JSON with counts <small>.json</small></a>
+      <a href="/data/names.csv" download>All spellings and counts <small>.csv</small></a>
+      <a href="/data/izina.txt" download>One name per line <small>.txt</small></a>
+      <a id="savedFile" download="izina-saved.txt" hidden>Saved names <small>.txt</small></a>
+    </div>
+    <h3>Try 10 names in Gboard</h3>
+    <p>Experimental Android import for all languages. Back up your personal dictionary first. Phone compatibility and voice typing are unverified.</p>
+    <a class="secondary" href="/data/izina-gboard-sample.zip" download><svg><use href="#i-download"/></svg>Gboard sample ZIP</a>
+  </dialog>
+  <dialog id="api" aria-labelledby="apiTitle">
+    <h2 id="apiTitle">Dictionary API</h2>
+    <p>Open a local example to see the JSON response.</p>
+    <h3>Check a spelling</h3>
+    <a class="endpoint" target="_blank" rel="noopener" href="/api/v1/lookup?q=Uwimana">GET /api/v1/lookup?q=Uwimana</a>
+    <h3>Suggest completions</h3>
+    <a class="endpoint" target="_blank" rel="noopener" href="/api/v1/suggest?q=Uwi&amp;limit=3">GET /api/v1/suggest?q=Uwi&amp;limit=3</a>
+    <h3>Find a similar spelling</h3>
+    <a class="endpoint" target="_blank" rel="noopener" href="/api/v1/suggest?q=Mugihsa">GET /api/v1/suggest?q=Mugihsa</a>
+    <p>Suggestions return up to 5 entries by default. Set <code>limit</code> from 1 to 20. An unknown spelling can still be a real name.</p>
+  </dialog>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About the data</h2>
+    <p>The dictionary starts with the spellings in the workbook’s “Unique Kinyarwanda names” sheet. Local additions have zero workbook counts.</p>
+    <p>For ranking, Izina uses the original records plus confirmed imports. Each import counts only the selected name column. Counts describe this collection only.</p>
+    <p>Searches run in this browser. Bookmarks stay on this device.</p>
+  </dialog>
+  <dialog id="imports" aria-labelledby="importTitle">
+    <div class="import-heading">
+      <h2 id="importTitle">Import names</h2>
+      <button class="plain" id="historyButton"><svg><use href="#i-history"/></svg>History</button>
+    </div>
+    <div id="choosePanel">
+      <p>Import new observations only. Existing names gain the counts in your file.</p>
+      <input type="file" accept=".csv,.xlsx" id="incoming" hidden>
+      <button id="drop" type="button">
+        <svg><use href="#i-upload"/></svg>
+        <strong>Choose a file <span>or drop it here</span></strong>
+        <small>CSV or Excel (.xlsx) · Up to 10 MB</small>
+      </button>
+      <h3>Two ways to count</h3>
+      <div class="samples">
+        <div>
+          <strong>Repeated names</strong>
+          <p>Each row adds one occurrence.</p>
+          <a href="/assets/repeated.csv" download><svg><use href="#i-download"/></svg>Example CSV</a>
+        </div>
+        <div>
+          <strong>Names with counts</strong>
+          <p>Each row adds its frequency.</p>
+          <a href="/assets/frequencies.csv" download><svg><use href="#i-download"/></svg>Example CSV</a>
+        </div>
+      </div>
+      <p class="private">Files stay on this computer. Review the changes before saving.</p>
+    </div>
+    <div id="previewPanel" hidden>
+      <div class="filename"><strong id="fileLabel"></strong><button id="replaceFile" class="plain">Change file</button></div>
+      <fieldset id="mapping" hidden>
+        <label id="sheetLabel">Worksheet<select id="sheet"></select></label>
+        <label>Name column<select id="nameCol"></select></label>
+        <label>Frequency<select id="countCol"></select></label>
+        <label class="check"><input type="checkbox" id="hasHeader"> First row contains headers</label>
+      </fieldset>
+      <div id="review" hidden>
+        <div class="numbers">
+          <div><strong id="newCount"></strong>New names</div>
+          <div><strong id="updateCount"></strong>Updated names</div>
+          <div><strong id="addCount"></strong>Occurrences added</div>
+        </div>
+        <p id="reading"></p>
+        <div id="issues" class="warning" hidden></div>
+        <label id="similar" class="warning check" hidden><input type="checkbox" id="allowSimilar"><span></span></label>
+        <div class="change-list" hidden>
+          <table aria-label="Changes to observed counts">
+            <thead><tr><th>Name</th><th>Current</th><th>Added</th><th>After</th></tr></thead>
+            <tbody id="diff"></tbody>
+          </table>
+        </div>
+        <div class="paging" hidden>
+          <button class="plain" id="prevChanges">Previous</button><span id="pageInfo"></span><button class="plain" id="nextChanges">Next</button>
+        </div>
+      </div>
+    </div>
+    <div id="historyPanel" hidden></div>
+    <div id="successPanel" hidden>
+      <p id="savedSummary"></p>
+      <button class="primary" id="done">View dictionary</button>
+    </div>
+    <p id="importStatus" role="status" hidden></p>
+    <div class="import-actions" hidden>
+      <button id="cancelImport" class="secondary">Cancel</button>
+      <button id="retry" class="primary" hidden>Refresh preview</button>
+      <button id="confirmImport" class="primary">Confirm import</button>
+    </div>
+  </dialog>
+  <template id="row">
+    <article>
+      <button class="entry">
+        <span class="initial" aria-hidden="true"></span>
+        <span><span class="spelling"></span><small></small></span>
+      </button>
+      <button class="bookmark"><svg><use href="#i-save"/></svg></button>
+    </article>
+  </template>
+  <template id="close"><button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></template>
+</body>
+</html>

@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/*.js
+!tools/
+!tools/*.py
+!data/
+!data/names.csv
+!data/source.sha256
+!frontend/
+!frontend/index.html
+!frontend/assets/
+!frontend/assets/*
+!dictionary.js
+!package.json
+!deploy/
+!deploy/nginx.conf

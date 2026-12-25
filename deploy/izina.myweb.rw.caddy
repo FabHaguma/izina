@@ -1,0 +1,7 @@
+izina.myweb.rw {
+    reverse_proxy frontend_izina:80 {
+        header_up -Cookie
+        header_up -Authorization
+        header_up -X-Gatekeeper-Proxy-Key
+    }
+}

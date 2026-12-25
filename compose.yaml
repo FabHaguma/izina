@@ -1,0 +1,40 @@
+name: izina
+services:
+  backend_izina:
+    image: backend_izina:${IZINA_VERSION:-local}
+    build:
+      context: .
+      target: backend
+    restart: unless-stopped
+    networks: [internal_net]
+    volumes:
+      - dictionary:/app/data
+    ports:
+      - "127.0.0.1:13049:3049"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3049/api/v1/lookup?q=Uwimana').then(r=>process.exit(r.ok ? 0 : 1))"]
+      interval: 30s
+      start_period: 8s
+      timeout: 5s
+      retries: 3
+  frontend_izina:
+    image: frontend_izina:${IZINA_VERSION:-local}
+    build:
+      context: .
+      target: frontend
+    restart: unless-stopped
+    depends_on:
+      backend_izina:
+        condition: service_healthy
+    networks: [caddy_network, internal_net]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/data/izina.json"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  caddy_network:
+    external: true
+  internal_net: {}
+volumes:
+  dictionary: {}

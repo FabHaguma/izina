@@ -1,0 +1,90 @@
+.file-tools { display: flex; align-items: center; gap: 12px }
+#imports { width: min(650px, 94%); max-height: 90dvh; padding: 30px; scrollbar-gutter: stable }
+#imports .close { top: 28px; right: 15px }
+#imports h2 { margin: 0 }
+#imports button:disabled { opacity: .5; cursor: default }
+.import-heading, .filename, .import-actions, .paging { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.import-heading { padding-right: 36px; margin-bottom: 12px }
+.plain, .samples a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--green); font-size: 14px; white-space: nowrap }
+.plain:hover, .samples a:hover { text-decoration: underline }
+.plain svg, .samples svg { width: 16px; height: 16px }
+#drop { display: flex; width: 100%; flex-direction: column; gap: 7px; background: #f1f5ec; border: 1.5px dashed #8aaa93; color: var(--green); border-radius: 14px; padding: 30px 10px }
+#drop:hover, #drop.dragging { background: #e4efdf; border-color: var(--green) }
+#drop svg { width: 29px; height: 29px; margin-bottom: 6px }
+#drop span { color: var(--muted); font-weight: 400 }
+#drop > * { pointer-events: none }
+.samples, #mapping, .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.samples > div { padding: 15px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px }
+.samples p { margin: 5px 0 10px; font-size: 14px }
+.samples a { font-size: 13px }
+#imports .private { font-size: 13px; margin-bottom: 0 }
+.filename { padding: 5px 0 12px; font-size: 14px }
+.filename strong, #historyPanel strong { overflow-wrap: anywhere }
+#mapping { border: 0; padding: 0; margin: 0 0 15px; min-width: 0; gap: 12px }
+#mapping label { font-size: 13px; font-weight: 600 }
+#mapping select { width: 100%; background: white; padding: 9px; border: 1px solid #bdcfc1; border-radius: 7px; font-size: 14px; font-weight: 400; margin-top: 5px }
+#sheetLabel, .check { grid-column: 1 / -1 }
+.check { display: flex; align-items: center; gap: 8px; cursor: pointer }
+.check input { width: 17px; height: 17px; margin: 0; accent-color: var(--green); flex: none }
+.numbers { grid-template-columns: repeat(3, 1fr); background: #e9efe4; text-align: center; padding: 14px 8px; border-radius: 10px; font-size: 13px; color: #3e614d }
+.numbers strong { display: block; font-size: 21px; font-variant-numeric: tabular-nums; color: var(--green); overflow-wrap: anywhere }
+#imports #reading { margin: 10px 0; font-size: 13px }
+.warning { background: #fbedd8; border-radius: 8px; color: #834916; margin: 12px 0; padding: 12px; font-size: 14px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere }
+.change-list { max-height: 26dvh; overflow: auto; border-block: 1px solid var(--line) }
+#review table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums }
+#review th, #review td { text-align: right; padding: 9px 7px }
+#review th { font-size: 13px; color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--paper) }
+#review td { border-top: 1px solid var(--line) }
+#review :is(th, td):first-child { text-align: left; font-weight: 600; overflow-wrap: anywhere }
+#review td:nth-child(3) { color: var(--green); font-weight: 600 }
+#review td small { display: inline-block; font-weight: 500; font-size: 11px; margin-left: 6px; padding: 2px 6px; color: var(--green); background: #e2eddf; border-radius: 10px }
+.paging { padding-top: 9px; font-size: 13px }
+.import-actions { justify-content: end; padding-top: 18px; position: sticky; bottom: -1px; background: var(--paper) }
+#historyPanel section { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 15px }
+#historyPanel small { display: block; margin-top: 6px }
+#historyPanel p { margin: 6px 0 }
+@media(max-width: 970px) {
+  .bar { gap: 22px }
+  .file-tools { gap: 8px }
+  .file-tools button { padding: 0 12px }
+  nav { gap: 19px }
+}
+@media(max-width: 790px) {
+  .bar { gap: 12px }
+  nav { gap: 4px }
+  nav button { width: 33px }
+  nav button span, nav b { display: none }
+  .file-tools .secondary { min-height: 36px; font-size: 13px; gap: 5px }
+  .file-tools .secondary svg { width: 16px }
+}
+@media(max-width: 550px) {
+  #imports { padding: 20px 16px; scrollbar-gutter: auto }
+  #imports .close { top: 17px; right: 8px }
+  #imports h2 { font-size: 25px }
+  #historyButton { font-size: 13px }
+  #historyButton svg, #drop span { display: none }
+  .samples { grid-template-columns: 1fr; gap: 8px }
+  .samples > div { padding: 11px 12px }
+  .samples p { font-size: 13px; margin: 2px 0 6px }
+  #drop { padding: 18px 10px }
+  .numbers { gap: 6px; font-size: 12px }
+  .numbers strong { font-size: 17px }
+  #review th, #review td { padding: 8px 3px; font-size: 12px }
+  .file-tools .primary span { display: none }
+  .bar .file-tools .primary svg { display: block; width: 18px }
+  .file-tools .primary { width: 36px }
+  .bar { gap: 7px }
+  nav { gap: 0 }
+}
+@media(max-width: 410px) {
+  .file-tools .secondary svg { display: none }
+  .file-tools { gap: 5px }
+  nav button { width: 30px }
+  .bar { gap: 4px }
+  .file-tools .secondary { padding: 0 8px }
+}
+@media(max-width: 350px) {
+  .logo img { display: none }
+  .import-heading { gap: 3px }
+  #imports h2 { font-size: 21px }
+}
